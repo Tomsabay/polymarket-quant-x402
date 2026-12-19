@@ -1,29 +1,37 @@
-# Polymarket Quant Alpha & x402 MCP Client (Zero Dependencies)
+# Kalshi & Polymarket Quant Arbitrage, CLOB Rewards & x402 MCP Client (Zero Dependencies)
 
 > **Live Interactive Arbitrage Terminal: https://stylefuse.top/quant-arb/** · [All 6 Commercial Kits](https://stylefuse.top/store/) · [Live x402 / MCP API](https://stylefuse.top/x402/health)
 
 
 Zero-dependency Python 3.10+ client, free live-schema inspector, and Streamable HTTP MCP configuration for **QuantEdge Labs Institutional Alpha & EVM Security APIs** — payable per request in Circle-native USDC on Base Mainnet (`eip155:8453`) via **x402 v2** (no API keys, no subscriptions).
 
-## Live x402 v2 Endpoints (Base Mainnet USDC)
+## Flagship Prediction-Market & Macro x402 v2 Endpoints (Base Mainnet USDC)
 
-| Endpoint | Price | What It Computes |
+| Endpoint | Price (USDC) | What It Computes |
 | --- | --- | --- |
-| `GET https://stylefuse.top/x402/v1/macro/cme-fedwatch-polymarket` | `$0.01` | CME 30-Day Fed Funds (`ZQ`) + NY Fed EFFR day-weighted bootstrapped FOMC probabilities vs Polymarket CLOB orderbook depth (`<0.5 bps` curve consistency) |
+| `GET https://stylefuse.top/x402/v1/polymarket/kalshi-cross-arb` | `$0.02` | **NEW:** Sub-25ms fee-adjusted **Kalshi (CFTC) vs Polymarket** cross-exchange arbitrage across 80+ matched binary contracts (US elections, Fed FOMC, BTC strikes, NBA, Oscars, recession) |
+| `GET https://stylefuse.top/x402/v1/polymarket/clob-liquidity-rewards` | `$0.015` | **NEW:** Official **Polymarket CLOB** daily USDC liquidity-mining reward pools joined with live Gamma orderbook depth, ranked by annualized MM APR% & attractiveness score |
 | `GET https://stylefuse.top/x402/v1/polymarket/deribit-options-arb` | `$0.01` | Deribit BTC/ETH options risk-neutral digital binary `N(d2)` & one-touch barrier probabilities vs Polymarket crypto markets |
-| `GET https://stylefuse.top/x402/v1/polymarket/weather-metar-alpha` | `$0.015` | 122-member ECMWF IFS + GFS + ICON ensembles calibrated against 7-day AviationWeather METAR station bias vs Polymarket temperature markets |
+| `GET https://stylefuse.top/x402/v1/polymarket/weather-metar-alpha` | `$0.015` | 122-member ECMWF IFS + GFS + ICON ensembles calibrated against 7-day AviationWeather METAR station bias vs Polymarket daily temperature markets |
+| `GET https://stylefuse.top/x402/v1/macro/cme-fedwatch-polymarket` | `$0.01` | CME 30-Day Fed Funds (`ZQ`) + NY Fed EFFR day-weighted bootstrapped FOMC probabilities vs Polymarket CLOB orderbook depth (`<0.5 bps` curve consistency) |
+| `GET https://stylefuse.top/x402/v1/equities/sec-insider-buys` | `$0.015` | Real-time US public equity SEC EDGAR Form 4 open-market insider purchases (code `P`) |
 | `GET https://stylefuse.top/x402/v1/evm/contract-security-audit?address=0x...&chain=base` | `$0.02` | Multi-chain EVM bytecode disassembler + EIP-1967 / ZeppelinOS / EIP-1167 proxy resolver + EOA/multisig admin-power scanner (Base, Eth, Arb, Op, Polygon) |
-| `GET https://stylefuse.top/x402/v1/leads/startup-launches` | `$0.015` | Fresh Product Hunt & Show HN launches enriched with MX-verified founder emails & launch video detection |
+| `GET https://stylefuse.top/x402/v1/energy/grid-power-carbon-dispatch?bzn=DE-LU` | `$0.003` | Live European ENTSO-E 15-min day-ahead electricity spot prices (EUR/MWh) + UK National Grid carbon intensity & optimal compute dispatch windows |
 
-- **Discovery Manifest:** `https://stylefuse.top/.well-known/x402`
+*Full 21-endpoint live catalog (SEC XBRL, Hyperliquid/Deribit perp funding, DeFiLlama yield arb, DEX scanner, Shopify/SMB auditor, Prompt-Injection Guard, Grants.gov, openFDA recalls, Public Holidays):* **[https://stylefuse.top/store/](https://stylefuse.top/store/)**
+
+## Discovery & Marketplace Channels
+- **x402 Manifest:** `https://stylefuse.top/.well-known/x402`
 - **OpenAPI 3.1 (`x-payment-info`):** `https://stylefuse.top/openapi.json`
-- **Free Live Schema Samples:** `https://stylefuse.top/x402/sample`
-- **Health & Cache Status:** `https://stylefuse.top/x402/health`
+- **x402apis Directory (21/21 Healthy):** `https://x402apis.com/providers/stylefuse.top`
+- **x402scan (21/21 Registered):** `https://www.x402scan.com/` (`tryponcho.com/m/stylefuse.top`)
+- **RapidAPI Hub (Kalshi vs Polymarket Suite):** https://rapidapi.com/shaofengzhao/api/kalshi-vs-polymarket-arbitrage-clob-rewards-api
 - **Apify Store Actors:** https://apify.com/quantedge_labs
+- **NEAR AI Specialist Agents:** https://quantedge-market-intel.market.near.ai · https://quantedge-labs.market.near.ai · https://quantedge-seo-audit.market.near.ai
 
 ## Streamable HTTP MCP Server (Claude Desktop / Cursor / Windsurf / Agents)
 
-Add directly to your MCP client config:
+Add directly to your MCP client config (exposes all **21 live tools**, including `kalshi_polymarket_cross_arb` and `polymarket_clob_liquidity_rewards`):
 
 ```json
 {
@@ -42,23 +50,23 @@ Add directly to your MCP client config:
 python3 quantedge_client.py health
 python3 quantedge_client.py sample
 
-# Inspect live HTTP 402 payment challenge for any route
-python3 quantedge_client.py challenge /v1/macro/cme-fedwatch-polymarket
+# Inspect live HTTP 402 payment challenge for Kalshi vs Polymarket arbitrage or CLOB rewards
+python3 quantedge_client.py challenge /v1/polymarket/kalshi-cross-arb
+python3 quantedge_client.py challenge /v1/polymarket/clob-liquidity-rewards
 
-# Call a paid route using an existing Base Mainnet USDC transfer hash (X-Payment-Proof)
-python3 quantedge_client.py call /v1/evm/contract-security-audit --query "address=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913&chain=base" --tx 0xYOUR_BASE_TX_HASH
+# Call any paid route using a confirmed Base Mainnet USDC transfer hash (X-Payment-Proof)
+python3 quantedge_client.py call /v1/polymarket/kalshi-cross-arb --query "family=PRES_2028" --tx 0xYOUR_BASE_TX_HASH
 
-# List tools via the live Streamable HTTP MCP server
+# List all 21 tools via the live Streamable HTTP MCP server
 python3 quantedge_client.py mcp-tools
 ```
 
 ## Want to Self-Host the Full Zero-Dependency Python Source?
 
-Full commercial source kits (zero external `pip` packages, zero paid API keys) are available with instant delivery (PayPal/Card or automated on-chain Base USDC unlock) at **[QuantEdge Labs Store](https://stylefuse.top/store/)**:
-
-- **Polymarket Multi-Asset Quant Arbitrage Kit (`$29`)**: Full `fed_futures_arb.py` + `crypto_options_arb.py` + `weather_quant.py` + Kelly sizer
-- **Zero-Dependency Python x402 v2 Base USDC Monetization Kit (`$19`)**: Production HTTP 402 server + PayAI facilitator settlement + Nginx 32k buffer fix + test suite
-- **Multi-Chain EVM Bytecode & Proxy Security Scanner (`$29`)**: Full PUSH-aware disassembler + EIP-1967/ZeppelinOS/EIP-1167 proxy & admin-power auditor
+Commercial zero-dependency Python source kits (instant PayPal/Card or automated on-chain Base USDC unlock) are available at **[QuantEdge Labs Store](https://stylefuse.top/store/)**:
+- **Polymarket Multi-Asset Quant Arbitrage Kit (`$29`)**: `fed_futures_arb.py` + `crypto_options_arb.py` + `weather_quant.py` + Kelly sizer
+- **Zero-Dependency Python x402 v2 Base USDC Monetization Kit (`$19`)**: Production HTTP 402 server + PayAI facilitator settlement + Nginx config + test suite
+- **Multi-Chain EVM Bytecode & Proxy Security Scanner (`$29`)**: PUSH-aware disassembler + EIP-1967/ZeppelinOS/EIP-1167 proxy & admin-power auditor
 
 ## License
 MIT
