@@ -1,5 +1,8 @@
 # Polymarket Quant Alpha & x402 MCP Client (Zero Dependencies)
 
+> **Live Interactive Arbitrage Terminal: https://stylefuse.top/quant-arb/** · [All 6 Commercial Kits](https://stylefuse.top/store/) · [Live x402 / MCP API](https://stylefuse.top/x402/health)
+
+
 Zero-dependency Python 3.10+ client, free live-schema inspector, and Streamable HTTP MCP configuration for **QuantEdge Labs Institutional Alpha & EVM Security APIs** — payable per request in Circle-native USDC on Base Mainnet (`eip155:8453`) via **x402 v2** (no API keys, no subscriptions).
 
 ## Live x402 v2 Endpoints (Base Mainnet USDC)
