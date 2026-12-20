@@ -17,21 +17,27 @@ Zero-dependency Python 3.10+ client, free live-schema inspector, and Streamable 
 | `GET https://stylefuse.top/x402/v1/equities/sec-insider-buys` | `$0.015` | Real-time US public equity SEC EDGAR Form 4 open-market insider purchases (code `P`) |
 | `GET https://stylefuse.top/x402/v1/evm/contract-security-audit?address=0x...&chain=base` | `$0.02` | Multi-chain EVM bytecode disassembler + EIP-1967 / ZeppelinOS / EIP-1167 proxy resolver + EOA/multisig admin-power scanner (Base, Eth, Arb, Op, Polygon) |
 | `GET https://stylefuse.top/x402/v1/energy/grid-power-carbon-dispatch?bzn=DE-LU` | `$0.003` | Live European ENTSO-E 15-min day-ahead electricity spot prices (EUR/MWh) + UK National Grid carbon intensity & optimal compute dispatch windows |
+| `GET https://stylefuse.top/x402/v1/web/wcag-ada-audit?url=https://...` | `$0.015` | **NEW:** Deterministic WCAG 2.1 AA / ADA Title III web accessibility compliance auditor (missing `alt`, form labels, landmarks, headings, contrast) |
+| `GET https://stylefuse.top/x402/v1/domain/email-security-dmarc-audit?domain=...` | `$0.015` | **NEW:** Wire-fraud & phishing DNS security auditor — MX provider, SPF RFC 7208 lookup count, DMARC missing/`p=none`/RFC 7489 duplicate conflicts, DKIM, MTA-STS, CAA, HSTS |
+| `GET https://stylefuse.top/x402/v1/hospitality/hotel-ota-leak-audit?url=https://...` | `$0.015` | **NEW:** Boutique hotel direct-booking funnel & OTA commission-leak auditor — external booking engine detection (SynXis, Cloudbeds, Mews, TravelClick, ResNexus) + GA4 `_gl` cross-domain linker & `Hotel` JSON-LD |
 
-*Full 21-endpoint live catalog (SEC XBRL, Hyperliquid/Deribit perp funding, DeFiLlama yield arb, DEX scanner, Shopify/SMB auditor, Prompt-Injection Guard, Grants.gov, openFDA recalls, Public Holidays):* **[https://stylefuse.top/store/](https://stylefuse.top/store/)**
+*Full 24-endpoint live catalog (SEC XBRL, Hyperliquid/Deribit perp funding, DeFiLlama yield arb, DEX scanner, Shopify/SMB auditor, Prompt-Injection Guard, Grants.gov, openFDA recalls, Public Holidays, WCAG ADA, DMARC Security, Hotel OTA-Leak):* **[https://stylefuse.top/store/](https://stylefuse.top/store/)**
 
 ## Discovery & Marketplace Channels
-- **x402 Manifest:** `https://stylefuse.top/.well-known/x402`
+- **x402 Manifest (24 Resources):** `https://stylefuse.top/.well-known/x402`
 - **OpenAPI 3.1 (`x-payment-info`):** `https://stylefuse.top/openapi.json`
-- **x402apis Directory (21/21 Healthy):** `https://x402apis.com/providers/stylefuse.top`
-- **x402scan (21/21 Registered):** `https://www.x402scan.com/` (`tryponcho.com/m/stylefuse.top`)
-- **RapidAPI Hub (Kalshi vs Polymarket Suite):** https://rapidapi.com/shaofengzhao/api/kalshi-vs-polymarket-arbitrage-clob-rewards-api
+- **x402scan (24/24 Registered):** `https://www.x402scan.com/` (`tryponcho.com/m/stylefuse.top`)
+- **x402dash (14/24 Verified & Growing):** `https://x402dash.com/`
+- **x402apis Directory:** `https://x402apis.com/providers/stylefuse.top`
+- **RapidAPI Hub (7 Public Freemium/Paid Suites):**
+  - [Kalshi vs Polymarket Arbitrage & CLOB Rewards API](https://rapidapi.com/shaofengzhao/api/kalshi-vs-polymarket-arbitrage-clob-rewards-api)
+  - [WCAG ADA, DMARC Email Security & Hotel OTA-Leak Auditor API](https://rapidapi.com/shaofengzhao/api/wcag-ada-dmarc-email-security-hotel-ota-leak-auditor-api)
 - **Apify Store Actors:** https://apify.com/quantedge_labs
 - **NEAR AI Specialist Agents:** https://quantedge-market-intel.market.near.ai · https://quantedge-labs.market.near.ai · https://quantedge-seo-audit.market.near.ai
 
 ## Streamable HTTP MCP Server (Claude Desktop / Cursor / Windsurf / Agents)
 
-Add directly to your MCP client config (exposes all **21 live tools**, including `kalshi_polymarket_cross_arb` and `polymarket_clob_liquidity_rewards`):
+Add directly to your MCP client config (exposes all **24 live tools**, including `kalshi_polymarket_cross_arb`, `polymarket_clob_liquidity_rewards`, `wcag_ada_audit`, `email_security_dmarc_audit`, and `hotel_ota_leak_audit`):
 
 ```json
 {
@@ -57,7 +63,7 @@ python3 quantedge_client.py challenge /v1/polymarket/clob-liquidity-rewards
 # Call any paid route using a confirmed Base Mainnet USDC transfer hash (X-Payment-Proof)
 python3 quantedge_client.py call /v1/polymarket/kalshi-cross-arb --query "family=PRES_2028" --tx 0xYOUR_BASE_TX_HASH
 
-# List all 21 tools via the live Streamable HTTP MCP server
+# List all 24 tools via the live Streamable HTTP MCP server
 python3 quantedge_client.py mcp-tools
 ```
 
